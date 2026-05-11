@@ -131,16 +131,7 @@ const wishes = [
 
 // ── Meet Soon Section ───────────────────────────────────────────────────────
 function MeetSoonSection() {
-  const [sent, setSent] = useState(false);
-  const [idea, setIdea] = useState("");
-
-  const ideas = [
-    "A long bike ride, just like the old days 🏍️",
-    "A late-night dinner run 🍛",
-    "That chai place we always talked about ☕",
-    "Wherever — just somewhere together 🌟",
-  ];
-
+ 
   return (
     <section className="relative py-24 overflow-hidden bg-gradient-to-br from-rose-50 via-pink-50 to-violet-50">
       <FloatingOrb color="#f472b6" size={300} x={-5} y={10} delay={0} />
@@ -157,64 +148,16 @@ function MeetSoonSection() {
 
         <FadeIn delay={0.1}>
           <h2 className="text-4xl md:text-5xl font-black text-gray-900 leading-tight mb-4">
-            We Need to <span className="bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent">Meet Soon</span>
+            Hoping to <span className="bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent">Meet Soon</span>
           </h2>
           <p className="text-gray-600 text-lg leading-relaxed mb-10">
             Too many shared dinners still waiting to happen. Too much to laugh about. Too much to catch up on.
           </p>
         </FadeIn>
 
-        <FadeIn delay={0.2}>
-          <div className="bg-white/90 backdrop-blur rounded-3xl border border-pink-100 shadow-xl shadow-pink-100/50 p-8 text-left">
-            <p className="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-4">Pick our next plan 👇</p>
-            <div className="grid grid-cols-1 gap-3 mb-6">
-              {ideas.map((i) => (
-                <motion.button
-                  key={i}
-                  onClick={() => setIdea(i)}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className={`text-left px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-200 ${
-                    idea === i
-                      ? "border-pink-400 bg-pink-50 text-pink-700"
-                      : "border-gray-100 bg-gray-50 text-gray-600 hover:border-pink-200 hover:bg-pink-50/50"
-                  }`}
-                >
-                  {i}
-                </motion.button>
-              ))}
-            </div>
 
-            <AnimatePresence>
-              {!sent ? (
-                <motion.button
-                  key="send"
-                  onClick={() => idea && setSent(true)}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.97 }}
-                  className={`w-full flex items-center justify-center gap-2 py-4 rounded-xl font-semibold text-white transition-all duration-300 ${
-                    idea
-                      ? "bg-gradient-to-r from-pink-500 to-violet-500 shadow-lg shadow-pink-200 cursor-pointer"
-                      : "bg-gray-200 text-gray-400 cursor-not-allowed"
-                  }`}
-                >
-                  <Send size={16} />
-                  Send the Plan to Zaky Bhai
-                </motion.button>
-              ) : (
-                <motion.div
-                  key="confirmed"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-semibold text-center flex items-center justify-center gap-2"
-                >
-                  <PartyPopper size={16} />
-                  Plan locked! See you soon, Zaky Bhai 🎉
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </FadeIn>
+
+          
 
         <FadeIn delay={0.3}>
           <p className="mt-8 text-gray-400 text-sm italic">
