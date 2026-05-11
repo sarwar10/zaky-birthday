@@ -27,6 +27,19 @@ const heroStars = Array.from({ length: 30 }, (_, i) => {
   };
 });
 
+const confettiPieces = Array.from({ length: 60 }, (_, i) => {
+  const seed = i + 1;
+
+  return {
+    id: i,
+    x: seededRandom(seed * 31) * 100,
+    delay: seededRandom(seed * 37) * 1.5,
+    duration: 3.5 + seededRandom(seed * 41),
+    color: COLORS[Math.floor(seededRandom(seed * 43) * COLORS.length)],
+    shape: seededRandom(seed * 47) > 0.5 ? "circle" : "rect",
+  };
+});
+
 function ConfettiPiece({ delay, duration, x, color, shape }) {
   return (
     <motion.div
@@ -215,22 +228,14 @@ function MeetSoonSection() {
 
 // ── Main App ────────────────────────────────────────────────────────────────
 export default function App() {
-  const [confetti, setConfetti] = useState([]);
   const [showConfetti, setShowConfetti] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
 
   useEffect(() => {
-    const pieces = Array.from({ length: 60 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      delay: Math.random() * 1.5,
-      duration: 3.5 + Math.random(),
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      shape: Math.random() > 0.5 ? "circle" : "rect",
-    }));
-    setConfetti(pieces);
-    setTimeout(() => setShowConfetti(true), 600);
+    const confettiTimer = setTimeout(() => setShowConfetti(true), 600);
+
+    return () => clearTimeout(confettiTimer);
   }, []);
 
   return (
@@ -242,7 +247,7 @@ export default function App() {
       />
 
       {/* Confetti */}
-      {showConfetti && confetti.map(p => <ConfettiPiece key={p.id} {...p} />)}
+      {showConfetti && confettiPieces.map(p => <ConfettiPiece key={p.id} {...p} />)}
 
       {/* ── HERO ── */}
       <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-pink-600 via-rose-500 to-orange-400">
@@ -487,7 +492,7 @@ export default function App() {
 
               <div className="mt-10 pt-6 border-t border-pink-200">
                 <span className="text-xs text-gray-400 tracking-widest uppercase block mb-2">With love and gratitude — always</span>
-                <span className="text-3xl font-black italic bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent">Your College Yaar</span>
+                <span className="text-3xl font-black italic bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent">Your Friend Sarwar Alam</span>
               </div>
             </div>
           </FadeIn>
